@@ -1,0 +1,59 @@
+micronaut:
+  application:
+    name: micronaut-microservice
+  server:
+    port: 8080
+  tracing:
+    zipkin:
+      enabled: false
+    jaeger:
+      enabled: true
+      sampler:
+        probability: 1.0
+      http:
+        url: http://localhost:14268/api/traces
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+        step: PT1M
+    binders:
+      jvm:
+        enabled: true
+      system:
+        enabled: true
+      web:
+        enabled: true
+
+logging:
+  level:
+    com.example: INFO
+    io.micronaut: INFO
+    io.opentelemetry: DEBUG
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+endpoints:
+  all:
+    enabled: true
+    sensitive: false
+  health:
+    enabled: true
+    sensitive: false
+  metrics:
+    enabled: true
+    sensitive: false
+  prometheus:
+    enabled: true
+    sensitive: false
+
+opentelemetry:
+  traces:
+    exporter: jaeger
+    jaeger:
+      endpoint: http://localhost:14268/api/traces
+  metrics:
+    exporter: prometheus
+  logs:
+    exporter: logging
